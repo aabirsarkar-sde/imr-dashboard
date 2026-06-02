@@ -1,0 +1,27 @@
+# IMR dashboard flagging thresholds.
+#
+# These are TUNABLE OPERATING CHOICES, not physics. Because these are effluent
+# ROs with high, plant-specific conductivity baselines, flagging is RELATIVE by
+# default (each module is compared to the median of its own stage on its own
+# plant for that month). Edit here, or live in the dashboard's Settings panel.
+
+# A module is flagged HIGH-CONDUCTIVITY if the relative rule trips (optionally
+# AND-ed with the worst-quartile rule), or if it exceeds an absolute ceiling.
+conductivity:
+  relative_multiple: 2.0     # > 2x the median conductivity of its own stage on its own plant
+  worst_quartile: true       # AND it is in the worst (highest) 25% of its stage
+  absolute_ceiling: null     # optional hard ceiling in uS/cm; null = off by default
+
+# A module is flagged LOW-FLOW if:
+flow:
+  relative_fraction: 0.6     # flow < 60% of the median flow of its own stage on its own plant
+
+# Other flags:
+colour_breakthrough: true    # colour == 'C' is always flagged (membrane damage indicator)
+bypassed_is_flag: true       # bypassed modules shown as "offline/likely-failed"
+age_watch_months: 60         # modules older than this get an "end-of-life watch" badge (informational)
+
+# Plant-level traffic light (share of modules flagged high-conductivity OR low-flow):
+plant_status:
+  amber_pct: 10              # >=10% flagged -> amber
+  red_pct: 25                # >=25% flagged -> red
